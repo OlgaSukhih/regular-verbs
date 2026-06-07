@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Past Simple Regular Verbs</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      background-color: #121212;
+      color: #ffffff;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #f5f5f5;
+    }
+    .rule, .exercise {
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 800px;
+      box-shadow: 0 2px 8px rgba(255,255,255,0.1);
+    }
+    .question {
+      margin: 10px 0;
+    }
+    input[type="text"] {
+      width: 200px;
+      padding: 5px;
+      margin-left: 10px;
+      background-color: #2e2e2e;
+      color: #fff;
+      border: 1px solid #444;
+    }
+    .feedback {
+      margin-left: 10px;
+      font-weight: bold;
+    }
+    .correct {
+      color: #4caf50;
+    }
+    .incorrect {
+      color: #f44336;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #333;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+    button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Past Simple Regular Verbs</h1>
+
+  <div class="rule">
+    <h2>Правило (Past Simple Regular Verbs)</h2>
+    <p><strong>Когда используется?</strong> Past Simple используется для описания действий или событий, которые произошли в прошлом и завершились. Обычно указывается конкретное время действия: yesterday, last week, two days ago и т.д.</p>
+
+    <h3>1. Positive (утвердительные предложения)</h3>
+    <p>Форма: Subject + Verb-ed</p>
+    <ul>
+      <li>I watched a movie. — Я посмотрел фильм.</li>
+      <li>She played tennis yesterday. — Она играла в теннис вчера.</li>
+    </ul>
+
+    <h3>2. Negative (отрицательные предложения)</h3>
+    <p>Форма: Subject + did not + Verb (base form)</p>
+    <ul>
+      <li>He did not watch TV. — Он не смотрел телевизор.</li>
+      <li>They did not clean the house. — Они не убирали дом.</li>
+    </ul>
+
+    <h3>3. Questions (вопросительные предложения)</h3>
+    <p>Форма: Did + Subject + Verb (base form)?</p>
+    <ul>
+      <li>Did you play football? — Ты играл в футбол?</li>
+      <li>Did she finish her homework? — Она закончила домашнее задание?</li>
+    </ul>
+
+    <h3>4. Spelling rules (правила правописания)</h3>
+    <ul>
+      <li>Если глагол оканчивается на -e, добавляем -d: love → loved</li>
+      <li>Если глагол оканчивается на согласную + y, меняем y на i и добавляем -ed: carry → carried</li>
+      <li>Если глагол оканчивается на одну гласную + одну согласную (кроме w и x), удваиваем согласную и добавляем -ed: stop → stopped</li>
+    </ul>
+  </div>
+
+  <div class="exercise">
+    <h2>Practice</h2>
+    <div id="quiz"></div>
+    <button onclick="checkAnswers()">Check Answers</button>
+    <button onclick="showAnswers()">Show All Answers</button>
+    <button onclick="clearAnswers()">Clear</button>
+  </div>
+
+  <script>
+    // Формат: [вопрос_с_пропуском, правильный_ответ]
+    // Для вопросительных предложений правильный ответ теперь включает подлежащее (например "did he watch", "did she close")
+    const questions = [
+      ["I ___ (watch) a documentary last night.", "watched"],
+      ["She ___ (play) the piano yesterday.", "played"],
+      ["They ___ (clean) the kitchen after dinner.", "cleaned"],
+      ["We ___ (visit) our grandparents last weekend.", "visited"],
+      ["He ___ (not wash) his car on Saturday.", "did not wash"],
+      ["I ___ (not call) you because I was busy.", "did not call"],
+      ["They ___ (not listen) to the instructions.", "did not listen"],
+      ["___ you (finish) your homework?", "did you finish"],
+      ["___ she (close) the window?", "did she close"],
+      ["___ they (paint) the walls?", "did they paint"],
+      ["She ___ (bake) a cake for the party.", "baked"],
+      ["We ___ (not dance) at the event.", "did not dance"],
+      ["I ___ (ask) him about the problem.", "asked"],
+      ["___ you (help) your brother with his project?", "did you help"],
+      ["He ___ (carry) a heavy bag to school.", "carried"],
+      ["They ___ (not reply) to my email.", "did not reply"],
+      ["___ she (watch) the news?", "did she watch"],
+      ["We ___ (enjoy) the concert.", "enjoyed"],
+      ["I ___ (paint) my bedroom last summer.", "painted"],
+      ["___ he (play) computer games?", "did he play"]
+    ];
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach(([q, answer], index) => {
+      const div = document.createElement("div");
+      div.className = "question";
+      // Заменяем ___ на поле ввода, но сохраняем текст вопроса вокруг
+      const questionText = q.replace("___", "<input type='text' id='q" + index + "' />");
+      div.innerHTML = `
+        ${index + 1}. ${questionText}
+        <span id='f${index}' class='feedback'></span>
+      `;
+      quizDiv.appendChild(div);
+    });
+
+    function checkAnswers() {
+      questions.forEach(([_, answer], index) => {
+        const input = document.getElementById(`q${index}`);
+        const feedback = document.getElementById(`f${index}`);
+        const userAnswer = input.value.trim().toLowerCase();
+        const correctAnswer = answer.toLowerCase();
+
+        if (userAnswer === correctAnswer) {
+          feedback.textContent = "✓ Correct!";
+          feedback.className = "feedback correct";
+        } else {
+          feedback.textContent = `✗ Incorrect. Correct: ${answer}`;
+          feedback.className = "feedback incorrect";
+        }
+      });
+    }
+
+    function showAnswers() {
+      questions.forEach(([_, answer], index) => {
+        const input = document.getElementById(`q${index}`);
+        const feedback = document.getElementById(`f${index}`);
+        input.value = answer;
+        feedback.textContent = `✔ ${answer}`;
+        feedback.className = "feedback correct";
+      });
+    }
+
+    function clearAnswers() {
+      questions.forEach(([_, answer], index) => {
+        const input = document.getElementById(`q${index}`);
+        const feedback = document.getElementById(`f${index}`);
+        input.value = "";
+        feedback.textContent = "";
+        feedback.className = "feedback";
+      });
+    }
+  </script>
+</body>
+</html>
